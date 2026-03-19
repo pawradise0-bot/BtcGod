@@ -1,0 +1,86 @@
+sources:
+  # === TIER 1: FREE APIs ===
+  - id: "fear_greed_alt"
+    name: "Alternative.me Fear & Greed"
+    type: "api"
+    url: "https://api.alternative.me/fng/"
+    method: "GET"
+    params:
+      limit: 1
+    auth: null
+    interval: "critical"
+    parser: "json"
+    category: "sentiment"
+
+  - id: "coingecko_btc"
+    name: "CoinGecko BTC Price"
+    type: "api"
+    url: "https://api.coingecko.com/api/v3/simple/price"
+    method: "GET"
+    params:
+      ids: "bitcoin"
+      vs_currencies: "usd"
+      include_24hr_vol: "true"
+      include_24hr_change: "true"
+      include_market_cap: "true"
+    auth: null
+    interval: "critical"
+    parser: "json"
+    category: "price"
+
+  - id: "whale_alert"
+    name: "Whale Alert"
+    type: "api"
+    url: "https://api.whale-alert.io/v1/transactions"
+    method: "GET"
+    params:
+      min_value: 1000000
+      currency: "btc"
+    auth:
+      type: "query_param"
+      key_name: "api_key"
+      env_var: "WHALE_ALERT_API_KEY"
+    interval: "high"
+    parser: "json"
+    category: "onchain"
+
+  # === TIER 2: WEB SCRAPING ===
+  - id: "coinglass_liquidations"
+    name: "CoinGlass Liquidation Data"
+    type: "web"
+    url: "https://www.coinglass.com/liquidations"
+    requires_js: true
+    interval: "critical"
+    category: "derivatives"
+
+  - id: "coinglass_oi"
+    name: "CoinGlass Open Interest"
+    type: "web"
+    url: "https://www.coinglass.com/BitcoinOpenInterest"
+    requires_js: true
+    interval: "critical"
+    category: "derivatives"
+
+  - id: "coinglass_funding"
+    name: "CoinGlass Funding Rate"
+    type: "web"
+    url: "https://www.coinglass.com/FundingRate"
+    requires_js: true
+    interval: "critical"
+    category: "derivatives"
+
+  - id: "farside_etf"
+    name: "Farside ETF Flows"
+    type: "web"
+    url: "https://farside.co.uk/btc/"
+    requires_js: false
+    interval: "high"
+    category: "etf"
+
+  - id: "cfgi_sentiment"
+    name: "CFGI Multi-TF Sentiment"
+    type: "web"
+    url: "https://cfgi.io/bitcoin-fear-greed-index/"
+    requires_js: true
+    interval: "medium"
+    category: "sentiment"
