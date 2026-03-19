@@ -8,12 +8,24 @@ from datetime import datetime, timezone
 
 from loguru import logger
 
-from .scrapers import FearGreedScraper, CoinGeckoScraper
+from .scrapers import (
+    FearGreedScraper,
+    CoinGeckoScraper,
+    CoinGlassLiquidationScraper,
+    CoinGlassOIScraper,
+    CoinGlassFundingScraper,
+    FarsideETFScraper,
+)
 from .utils import load_config, setup_logging
 
 
-async def run_once() -> list[dict]:
-    """Run all active scrapers once and return collected data."""
+async def run_once(include_web: bool = False) -> list[dict]:
+    """Run all active scrapers once and return collected data.
+
+    Args:
+        include_web: If True, include Playwright-based web scrapers (CoinGlass).
+                     Set to False for lightweight API-only runs.
+    """
     config = load_config()
     setup_logging(config)
 
@@ -22,7 +34,15 @@ async def run_once() -> list[dict]:
     scrapers = [
         FearGreedScraper(),
         CoinGeckoScraper(),
+        FarsideETFScraper(),
     ]
+
+    if include_web:
+        scrapers.extend([
+            CoinGlassLiquidationScraper(),
+            CoinGlassOIScraper(),
+            CoinGlassFundingScraper(),
+        ])
 
     results = []
     for scraper in scrapers:
