@@ -13,6 +13,9 @@ dist/
 build/
 .eggs/
 
+# Logs
+logs/
+
 # Data (keep structure, ignore contents)
 data/raw/*
 data/processed/*
